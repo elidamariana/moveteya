@@ -203,6 +203,29 @@
 
   .flota{position:fixed;right:16px;bottom:16px;z-index:9;width:62px;height:62px;border-radius:50%;background:var(--vio-osc);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(61,29,115,.4)}
   .flota svg{width:32px;height:32px}
+  .firmes{background:linear-gradient(180deg,#f5f0fe 0%,#fff 100%)}
+  .firmes-nuevo{display:inline-block;background:var(--vio);color:#fff;font-weight:800;font-size:.75rem;letter-spacing:.14em;padding:6px 14px;border-radius:999px;margin-bottom:14px}
+  .firmes-grid{display:grid;gap:26px;align-items:center;max-width:900px;margin:30px auto 0;text-align:left}
+  .firmes-grid img{border-radius:20px;box-shadow:0 14px 40px rgba(61,29,115,.18);width:100%}
+  .firmes-txt .btn{width:100%}
+  @media(min-width:860px){.firmes-grid{grid-template-columns:1fr 1fr}}
+  .precio .monto{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:2.4rem;color:var(--vio-osc);margin-right:4px}
+  .suena{max-width:760px;margin:34px auto 0}
+  .suena h3,.gratis h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:1.9rem;color:#2b1650;margin-bottom:14px}
+  .suena-grid{display:grid;gap:10px;text-align:left}
+  @media(min-width:700px){.suena-grid{grid-template-columns:1fr 1fr}}
+  .suena-c{background:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 8px 22px rgba(43,22,80,.12)}
+  .suena-c b{display:block;color:var(--vio-osc);font-size:1.05rem}
+  .suena-c span{color:var(--gris);font-size:.95rem}
+  .suena-fin{margin-top:16px;font-weight:800;color:#2b1650;font-size:1.1rem}
+  .gratis{max-width:560px;margin:26px auto 0;background:#fff;border-radius:18px;padding:20px 18px;box-shadow:0 12px 30px rgba(43,22,80,.15);text-align:left}
+  .gratis h3{text-align:center}
+  .g-fila{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px dashed #e3d6fb;font-weight:600;color:var(--texto)}
+  .g-fila b{background:#1e7a46;color:#fff;font-size:.72rem;letter-spacing:.08em;padding:5px 9px;border-radius:999px;white-space:nowrap}
+  .g-pie{text-align:center;color:var(--gris);font-size:.9rem;margin-top:12px}
+  .fija{display:none}
+  @media(max-width:859px){.fija{display:block;position:fixed;left:12px;right:90px;bottom:16px;z-index:8;background:var(--vio);color:#fff;text-align:center;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:16px 10px;border-radius:14px;text-decoration:none;box-shadow:0 10px 24px rgba(61,29,115,.35);transition:opacity .3s}
+  .fija.oculta{opacity:0;pointer-events:none}}
 </style>
 </head>
 <body>
@@ -226,6 +249,7 @@
   </div>
   <div class="menu" id="menu">
     <a href="#inicio">Inicio</a>
+    <a href="#firmes">Firmes y con confianza</a>
     <a href="#reto">Reto de 7 días gratis</a>
     <a href="#sobre">Sobre mí</a>
     <a href="#testimonios">Testimonios</a>
@@ -253,12 +277,45 @@
   </div>
 </header>
 
+<section class="firmes centro" id="firmes">
+  <div class="wrap">
+    <span class="firmes-nuevo">NUEVO · MATERIAL DIGITAL</span>
+    <h2 class="sec-titulo titulo">Firmes y <span>con confianza</span></h2>
+    <p class="sec-bajada">Para familias que acompañan a una persona mayor: 30 clases, una por día, de pie o en silla, con láminas paso a paso.</p>
+    <div class="firmes-grid">
+      <img src="img/firmes-material.jpg" alt="El libro Firmes y con confianza con sus 5 bonos">
+      <div class="firmes-txt">
+        <ul class="lista">
+          <li>Más de 50 ejercicios explicados con láminas</li>
+          <li>Fuerza, equilibrio, coordinación y caminar</li>
+          <li>5 bonos de regalo para la familia</li>
+          <li>Te llega al mail en el momento, en PDF</li>
+        </ul>
+        <p class="precio"><span class="monto">$14.990</span> pago único</p>
+        <a class="btn btn-vio" href="https://firmesyconconfianza.impultienda.ar/" target="_blank" rel="noopener">Ver el material</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
 <section class="reto centro" id="reto">
   <div class="wrap">
     <h2 class="titulo">Reto de <span>7 días</span> gratis</h2>
     <p class="bajada">Pequeños pasos, grandes cambios. Siete días de movimiento simple para arrancar desde cero, acompañado por mí.</p>
     <div class="dias" aria-hidden="true">
       <div class="dia">DÍA<b>1</b></div><div class="dia">DÍA<b>2</b></div><div class="dia">DÍA<b>3</b></div><div class="dia">DÍA<b>4</b></div><div class="dia">DÍA<b>5</b></div><div class="dia">DÍA<b>6</b></div><div class="dia">DÍA<b>7</b></div>
+    </div>
+
+    <div class="suena">
+      <h3>¿Te suena?</h3>
+      <div class="suena-grid">
+        <div class="suena-c"><b>Empiezo y lo dejo</b><span>Arrancás con ganas y a la semana se corta.</span></div>
+        <div class="suena-c"><b>No me gusta el gimnasio</b><span>Querés moverte, pero no en un lugar lleno de máquinas.</span></div>
+        <div class="suena-c"><b>No sé por dónde arrancar</b><span>Hay tantos ejercicios que no sabés cuál es para vos.</span></div>
+        <div class="suena-c"><b>Tengo poco tiempo</b><span>Entre el trabajo y la casa, no te queda una hora libre.</span></div>
+      </div>
+      <p class="suena-fin">Si te reconociste, este reto es para vos 👇</p>
     </div>
 
     <div class="adentro">
@@ -272,12 +329,14 @@
         <figure><img src="img/reto-n6.jpg" alt="Día 1, paso a paso" loading="lazy"><figcaption>Cada día, paso a paso</figcaption></figure>
       </div>
       <p class="desliza">← Deslizá para ver más →</p>
-      <ul class="incluye">
-        <li>32 páginas para tener en el celular</li>
-        <li>7 días de unos 30 minutos, en casa o al aire libre</li>
-        <li>Cada ejercicio con una imagen grande, versión más fácil y más desafío</li>
-        <li>Tabla para marcar tus días y cómo te sentiste</li>
-      </ul>
+      <div class="gratis">
+        <h3>Todo lo que te llevás</h3>
+        <div class="g-fila"><span>Reto de 7 días, 32 páginas para el celular</span><b>GRATIS</b></div>
+        <div class="g-fila"><span>Cada ejercicio con imagen grande, versión fácil y desafío</span><b>GRATIS</b></div>
+        <div class="g-fila"><span>Tabla para marcar tus días y cómo te sentiste</span><b>GRATIS</b></div>
+        <div class="g-fila"><span>Una consulta conmigo por WhatsApp</span><b>GRATIS</b></div>
+        <p class="g-pie">Unos 30 minutos por día, en casa o al aire libre</p>
+      </div>
     </div>
 
     <div class="btns">
@@ -296,13 +355,8 @@
       <div class="carru" id="carruSobre">
         <div class="carru-pista">
           <figure><img src="img/sobre-remera.jpg" alt="Mariana sonriendo con buzo blanco" style="object-position:50% 0"><figcaption>Soy Mariana</figcaption></figure>
-          <figure><img src="img/sobre-mama.jpg" alt="Mariana con su hija Brisa" loading="lazy"><figcaption>Mamá de Brisa</figcaption></figure>
-          <figure><img src="img/sobre-compu.jpg" alt="Mariana en la computadora armando planes" loading="lazy"><figcaption>Armo tu plan</figcaption></figure>
           <figure><img src="img/sobre-gimnasio2.jpg" alt="Mariana en el gimnasio" loading="lazy"><figcaption>Entreno</figcaption></figure>
-          <figure><img src="img/sobre-handball.jpg" alt="Mariana elongando en la cancha de handball" loading="lazy"><figcaption>Handball</figcaption></figure>
-          <figure><img src="img/sobre-rio.jpg" alt="Mariana sonriendo al aire libre junto al río" loading="lazy"><figcaption>Aire libre</figcaption></figure>
-          <figure><img src="img/sobre-rio2.jpg" alt="Mariana de pie frente al río, al aire libre" loading="lazy" style="object-position:50% 50%"><figcaption>Aire libre</figcaption></figure>
-          <figure><img src="img/sobre-familia.jpg" alt="Mariana en familia en un partido de handball" loading="lazy"><figcaption>Familia</figcaption></figure>
+          <figure><img src="img/sobre-juliana.jpg" alt="Mariana con su alumna Juliana" loading="lazy"><figcaption>Con mis alumnos</figcaption></figure>
         </div>
         <div class="carru-puntos" aria-label="Elegir foto"></div>
       </div>
@@ -553,6 +607,12 @@
     setInterval(function () { if (!frenado) ir((i + 1) % figs.length); }, 4000);
     marcar();
   })();
+</script>
+<a class="fija oculta" id="fijaReto" href="#reto">Quiero el reto gratis</a>
+<script>
+  (function(){var b=document.getElementById("fijaReto"),r=document.getElementById("reto");
+  function ver(){var y=window.scrollY,top=r.offsetTop,fin=top+r.offsetHeight;b.classList.toggle("oculta",y<400||(y+innerHeight>top+200&&y<fin));}
+  addEventListener("scroll",ver,{passive:true});ver();})();
 </script>
 </body>
 </html>
