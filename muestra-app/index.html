@@ -32,6 +32,7 @@ ol{margin:0 0 14px;padding-left:1.3em}li{margin-bottom:8px}
 .dos{grid-template-columns:1fr 1fr}.dos .b{flex-direction:column;gap:6px;font-size:.95rem;min-height:128px;padding:12px 6px}
 .parar{min-height:60px;margin-top:14px;width:100%;border:0;background:none;color:#9b1c1c;font-family:inherit;font-weight:700;font-size:.95rem;text-decoration:underline;cursor:pointer}
 .gran{font-size:4rem;text-align:center;line-height:1;margin:8px 0 12px}
+.lema{text-wrap:balance;font-weight:700;color:var(--v);font-size:1.05rem}
 .nota{font-size:.82rem;color:#54495f}
 .fija{position:sticky;bottom:0;margin:auto -18px 0;padding:10px 18px 12px;background:var(--fondo);border-top:2px solid var(--gris)}
 .fija+.ops{margin-top:12px;padding-top:0}
@@ -78,56 +79,47 @@ const META={
  derecho:['🪑','Sentarme más derecho'],piernas:['🦵','Mover mejor las piernas']};
 const op=(t,go,o={})=>({t,go,...o});
 
+const LEMA='Cada paso cuenta. Cada día cuenta.';
+const ALIENTO=['','¡Muy bien! Cada paso cuenta.','¡Vas muy bien! Ya hiciste la mitad.','¡Qué bien! Este es el último.'];
 const P={
- inicio:()=>({h:'¡Hola! Soy Mariana',foto:1,
-  x:['Hoy vamos a movernos un ratito, sentados y sin apuro.','Vas a hacer una tarea corta, de unos 10 minutos.'],
-  o:[op('Empezar','como',{p:1})]}),
- como:()=>({h:'¡Qué bueno que viniste! ¿Cómo te sentís hoy?',av:1,
+ inicio:()=>({h:'¡Hola! Soy Mariana',foto:1,lema:LEMA,
+  x:['Hoy nos movemos 10 minutos, sentados y sin apuro.','¿Cómo te sentís hoy?'],
   o:[op('Bien','silla',{e:'😊'}),op('Más o menos','silla',{e:'😐'}),op('Hoy no me siento bien','alto-hoy',{e:'🙁'})]}),
  cuidado:()=>({h:'Antes de movernos, ¿te pasa algo de esto?',x:['Tocá lo que te pase, ahora o en estos días.'],av:4,
-  o:[op('Dolor, presión o molestia en el pecho','alto-pecho'),op('Me falta el aire estando quieto','alto-aire'),op('Mareos o desmayos','alto'),op('Mi médico me dijo que no haga ejercicio','alto'),op('Nada de esto, ¡vamos!','edad',{p:1})]}),
- edad:()=>({h:'¿Tenés 70 años o más y hace mucho que no hacés ejercicio?',av:4,
-  o:[op('No es mi caso','lugar',{s:['cuidado','ok']}),op('Sí, y mi médico me dijo que puedo','lugar',{s:['cuidado','ok']}),op('Sí, y todavía no le pregunté','alto-edad')]}),
- 'alto-hoy':()=>({h:'Entonces, hoy descansá',e:'💜',x:['Si te duele el pecho, te falta el aire o te sentís muy mal, pedí ayuda ya. En Argentina, llamá al 107 o al 911.','Si no se te pasa, hablá con tu médico. Te espero cuando estés mejor.'],o:[op('Me equivoqué, volver','como')]}),
- 'alto-pecho':()=>({h:'Hoy no hagas ejercicio',e:'💜',x:['Si te duele el pecho ahora, pedí ayuda ya. En Argentina, llamá al 107 o al 911.','Si te dolió en estos días, contáselo a tu médico antes de empezar.'],o:[op('Me equivoqué, volver','cuidado')]}),
- 'alto-aire':()=>({h:'Hoy no hagas ejercicio',e:'💜',x:['Si te falta el aire ahora, pedí ayuda ya. En Argentina, llamá al 107 o al 911.','Si te pasó en estos días, contáselo a tu médico antes de empezar.'],o:[op('Me equivoqué, volver','cuidado')]}),
+  o:[op('Dolor o presión en el pecho, o me falta el aire','alto-pecho'),op('Mareos o desmayos','alto'),op('Mi médico me dijo que no haga ejercicio','alto'),
+   ...(S.r.edad?[]:[op('Tengo 70 o más y hace mucho que no me muevo','alto-edad')]),op('Nada de esto, ¡vamos!','lugar',{p:1,s:['cuidado','ok']})]}),
+ 'alto-hoy':()=>({h:'Entonces, hoy descansá',e:'💜',x:['Si te duele el pecho, te falta el aire o te sentís muy mal, pedí ayuda ya. En Argentina, llamá al 107 o al 911.','Si no se te pasa, hablá con tu médico. Te espero cuando estés mejor.'],o:[op('Me equivoqué, volver','inicio')]}),
+ 'alto-pecho':()=>({h:'Hoy no hagas ejercicio',e:'💜',x:['Si te duele el pecho o te falta el aire ahora, pedí ayuda ya. En Argentina, llamá al 107 o al 911.','Si te pasó en estos días, contáselo a tu médico antes de empezar.'],o:[op('Me equivoqué, volver','cuidado')]}),
  alto:()=>({h:'Hoy mejor descansá',e:'💜',x:['Antes de hacer esta tarea, contáselo a tu médico.','Te espero cuando puedas. No perdés nada.'],o:[op('Me equivoqué, volver','cuidado')]}),
- 'alto-edad':()=>({h:'Primero, hablá con tu médico',e:'💜',x:['Preguntale si podés hacer ejercicios suaves, sentado en una silla.','Cuando te diga que sí, volvé. Te espero.'],o:[op('Me equivoqué, volver','edad')]}),
+ 'alto-edad':()=>({h:'Primero, hablá con tu médico',e:'💜',x:['Preguntale si podés hacer ejercicios suaves, sentado en una silla.','Cuando te diga que sí, volvé. Te espero.'],o:[op('Ya hablé y me dijo que puedo','cuidado',{s:['edad','ok']}),op('Me equivoqué, volver','cuidado')]}),
  silla:()=>({h:'¿Cómo te levantás de la silla?',av:2,
   o:[op('Sin usar las manos','camina',{s:['silla','solo']}),op('Apoyando las manos','camina',{s:['silla','manos']}),op('Me ayuda alguien','camina',{s:['silla','ayuda']}),op('Uso silla de ruedas','meta',{s:['silla','ruedas']})]}),
  camina:()=>({h:'¿Cómo caminás en tu casa?',av:2,
   o:[op('Suelto','meta',{s:['camina','suelto']}),op('Me voy agarrando','meta',{s:['camina','apoyo']}),op('Con bastón, andador o ayuda','meta',{s:['camina','apoyo']})]}),
  meta:()=>({h:'¿Qué te gustaría hacer mejor?',x:['Elegí una.'],dos:1,av:3,
   o:(ruedas()?['derecho','piernas','alcanzar','medias']:['sillon','caminar','alcanzar','medias']).map(m=>op(META[m][1],'cuidado',{e:META[m][0],s:['meta',m]}))}),
- lugar:()=>({h:'Prepará tu lugar',av:5,
-  l:ruedas()?['Poné los frenos de tu silla.','Dejá lugar libre alrededor.','Tené un vaso de agua cerca.']
-   :['Usá una silla firme, sin ruedas, contra la pared.','Ponete calzado cerrado.','Tené un vaso de agua cerca.'],
-  x2:suave()?['Si podés, que haya alguien cerca.']:[],o:[op('Listo 👍','apoyo',{p:1})]}),
- apoyo:()=>({h:'Primero, sentí tu cuerpo',img:'apoyo',alt:'Hombre sentado derecho, con las manos sobre las piernas y los pies apoyados',av:5,
-  l:['Sentate bien atrás en la silla.','Sentí la cola firme en el asiento.','Apoyá los pies. Si podés, sentí toda la planta.'],x2:['Respirá tranquilo 3 veces.'],o:[op('Listo 👍',modo()+'pie',{p:1})]}),
- fin:()=>({h:'¡Terminaste tu tarea de hoy!',e:'🎉',av:10,
-  x:['Moviste los pies, las piernas y los brazos.',S.r.meta?'Es tu primer paso para '+META[S.r.meta][1].toLowerCase().replace(/arme/,'arte').replace('ponerme','ponerte')+'.':'','¿Cómo te sentís?'].filter(Boolean),
-  tres:1,o:[op('Bien','chau',{e:'😊',s:['cara','bien']}),op('Más o menos','chau',{e:'😐',s:['cara','mm']}),op('Mal','chau-mal',{e:'🙁',s:['cara','mal']})]}),
- chau:()=>({h:'¡Muy bien! Estoy contenta por vos',foto:1,av:10,
-  x:['Si querés, contale a alguien que terminaste.'],
-  o:[op('Avisar por WhatsApp',null,{p:1,href:'https://wa.me/?text='+encodeURIComponent('¡Hoy terminé mi tarea de Movete Ya! 💜')}),op('Hacerla de nuevo','inicio',{reset:1})]}),
+ lugar:()=>({h:'Prepará tu lugar',img:'apoyo',alt:'Hombre sentado derecho, con las manos sobre las piernas y los pies apoyados',av:5,
+  l:[ruedas()?'Poné los frenos de tu silla.':'Usá una silla firme, sin ruedas, contra la pared.',ruedas()?'Tené agua cerca y lugar libre alrededor.':'Ponete calzado cerrado y tené agua cerca.','Sentate bien atrás y apoyá los pies.','Respirá tranquilo 3 veces.'],
+  x2:suave()?['Si podés, que haya alguien cerca.']:[],o:[op('Listo 👍',modo()+'pie',{p:1})]}),
+ fin:()=>({h:'¡Lo hiciste! Terminaste tu tarea de hoy',e:'🎉',av:10,
+  x:[S.r.meta?'Diste un paso para '+META[S.r.meta][1].toLowerCase().replace(/arme/,'arte').replace('ponerme','ponerte')+'.':'','¿Cómo te sentiste?'].filter(Boolean),
+  o:[op('Bien','chau',{e:'😊',s:['cara','bien']}),op('Más o menos','chau',{e:'😐',s:['cara','mm']}),op('Mal','chau-mal',{e:'🙁',s:['cara','mal']})]}),
+ chau:()=>({h:'Hoy te moviste, y eso es muy importante',foto:1,av:10,lema:LEMA,
+  x:['No pienses en ayer ni en mañana. Lo de hoy ya lo hiciste.'],
+  o:[op('Contarlo por WhatsApp',null,{p:1,href:'https://wa.me/?text='+encodeURIComponent('¡Hoy hice mi tarea de Movete Ya! Cada día cuenta 💜')}),op('Hacerla de nuevo','inicio',{reset:1})]}),
  'chau-mal':()=>({h:'Gracias por contarme',e:'💜',av:10,
   x:['Quedate sentado y descansá.','Si te duele el pecho, te falta el aire o te sentís muy mal, pedí ayuda ya. En Argentina, llamá al 107 o al 911.','Si no se te pasa, hablá con tu médico.'],
   o:[op('Ya estoy mejor','chau',{p:1})]}),
  parar:()=>({h:'Pará y quedate sentado',e:'💜',
-  x:['Respirá tranquilo y descansá.','Si te duele el pecho, te falta el aire o estás muy mareado, pedí ayuda ya. En Argentina, llamá al 107 o al 911.'],
-  o:[op('Ya estoy bien, seguir','atras'),op('Terminar por hoy','corte')]}),
- corte:()=>({h:'Hiciste bien en parar',e:'💜',x:['Cuidarte también es parte de la tarea.','Te espero cuando puedas.'],o:[op('Volver al principio','inicio',{reset:1})]})
+  x:['Si te duele el pecho, te falta el aire o estás muy mareado, pedí ayuda ya. En Argentina, llamá al 107 o al 911.','Si un ejercicio te duele, no lo hagas más hoy. Respirá tranquilo y descansá.'],
+  o:[op('Terminar por hoy','corte',{p:1}),op(S.r.sig&&S.r.sig!=='fin'?'Ya estoy bien, seguir con otro':'Ya estoy bien',S.r.sig||'inicio'),op('Volver al ejercicio','atras')]}),
+ corte:()=>({h:'Hiciste bien en parar',e:'💜',x:['Cuidarte también es parte de la tarea.','Te espero cuando puedas. Cada día cuenta.'],o:[op('Volver al principio','inicio',{reset:1})]})
 };
 ORDEN.forEach((id,i)=>{
  const E=EJ[id],prox=()=>i<ORDEN.length-1?modo()+ORDEN[i+1]:'fin';
- const ficha=f=>()=>({h:E.t,sub:'Ejercicio '+E.n+' de '+ORDEN.length+(f?' · más suave':''),img:f&&E.soloCompleto?null:E.img,alt:E.alt,av:6+i,para:E.para(),l:f?E.facil:E.pasos,parar:1,
-  o:[op('Listo 👍','q-'+id,{p:1}),f?op('Ver el ejercicio completo','e-'+id):op('Quiero uno más suave','f-'+id)]});
+ const ficha=f=>()=>({h:E.t,ali:ALIENTO[i],sig:prox(),sub:'Ejercicio '+E.n+' de '+ORDEN.length+(f?' · más suave':''),img:f&&E.soloCompleto?null:E.img,alt:E.alt,av:6+i,para:E.para(),l:f?E.facil:E.pasos,parar:1,
+  o:[op('Listo 👍',prox(),{p:1}),f?op('Ver el ejercicio completo','e-'+id):op('Quiero uno más suave','f-'+id)]});
  P['e-'+id]=ficha(false);P['f-'+id]=ficha(true);
- P['q-'+id]=()=>{const sig=prox();return({h:'¿Cómo te resultó?',av:6+i,dos:1,
-  o:[op('Fácil',sig,{e:'💪'}),op('Bien',sig,{e:'👍'}),op('Difícil','d-'+id,{e:'😮‍💨'}),op('Me dolió','m-'+id,{e:'✋'})]})};
- P['d-'+id]=()=>{const sig=prox();return({h:'Está bien, vamos despacio',av:6+i,x:['Hacer poquito también vale.'],o:[op(i<ORDEN.length-1?'Seguir con otro':'Terminar la tarea',sig,{p:1}),op('Probar el más suave','f-'+id)]})};
- P['m-'+id]=()=>{const sig=prox();return({h:'Entonces, este no lo hagas más hoy',e:'💜',av:6+i,x:['Descansá un momento.','Si el dolor sigue, terminá por hoy y contáselo a tu médico.'],o:[op('Terminar por hoy','corte',{p:1}),op(i<ORDEN.length-1?'Ya no me duele, seguir con otro':'Ya no me duele, terminar la tarea',sig)]})};
 });
 
 const app=document.getElementById('app');
@@ -138,7 +130,7 @@ function decir(id,d){
  if(VOZ[id]){audio=new Audio(VOZ[id]);audio.play().catch(()=>{});return}
  if(!('speechSynthesis'in window))return;
  const limpio=s=>s.replace(/[^\p{L}\p{N}\p{P}\s]/gu,'').trim();
- const partes=[d.h,...(d.x||[]),d.para,...(d.l||[]),...(d.x2||[])].filter(Boolean);
+ const partes=[d.ali,d.h,...(d.x||[]),...(d.l||[]),d.para,...(d.x2||[]),d.lema].filter(Boolean);
  if(id!=='inicio'&&d.o.length>1&&!d.l)partes.push(d.o.map(o=>o.t).join('. '));
  const u=new SpeechSynthesisUtterance(limpio(partes.join(' ')));
  const vs=speechSynthesis.getVoices();
@@ -154,12 +146,14 @@ function pintar(id,hablar){
  if(d.av){const a=el('div','avance');a.setAttribute('role','progressbar');a.setAttribute('aria-label','Avance de la tarea');a.setAttribute('aria-valuemin',0);a.setAttribute('aria-valuemax',10);a.setAttribute('aria-valuenow',d.av);const i=el('i');i.style.width=d.av*10+'%';a.append(i);app.append(a)}
  if(d.foto){const f=el('img','foto');f.src='img/mariana.webp';f.alt='Mariana Peña sonriendo';app.append(f)}
  if(d.e)app.append(Object.assign(el('div','gran',d.e),{ariaHidden:'true'}));
+ if(d.ali)app.append(el('p','lema',d.ali));
  if(d.sub)app.append(el('p','nota',d.sub));
  const h=el('h1','',d.h);h.tabIndex=-1;app.append(h);
  if(d.img){const m=el('img','lam');m.src='img/'+d.img+'.webp';m.alt=d.alt;app.append(m)}
- if(d.para)app.append(el('p','para',d.para));
+ if(d.lema)app.append(el('p','lema',d.lema));
  (d.x||[]).forEach(t=>app.append(el('p','',t)));
  if(d.l){const o=el('ol');d.l.forEach(t=>o.append(el('li','',t)));app.append(o)}
+ if(d.para)app.append(el('p','para',d.para));
  (d.x2||[]).forEach(t=>app.append(el('p','',t)));
  let os=el('div','ops'+(d.dos?' dos':''));
  if(d.img)os.className='fija';
@@ -168,7 +162,7 @@ function pintar(id,hablar){
   else k.onclick=()=>{if(o.go==='atras'){history.back();return}if(o.reset)S.r={};if(o.s)S.r[o.s[0]]=o.s[1];if(o.s&&o.s[1]==='ruedas')delete S.r.camina;guardar();ir(o.go)};
   os.append(k);if(d.img&&o.p){app.append(os);os=el('div','ops')}});
  if(os.childNodes.length)app.append(os);
- if(d.parar){const k=el('button','parar','✋ Me siento mal, quiero parar');k.onclick=()=>ir('parar');app.append(k)}
+ if(d.parar){const k=el('button','parar','✋ Me duele o me siento mal');k.onclick=()=>{S.r.sig=d.sig;guardar();ir('parar')};app.append(k)}
  if(id==='inicio')app.append(Object.assign(el('p','nota','Es una muestra. No reemplaza la consulta con tu médico. Tus respuestas no salen de este celular. La voz es de prueba: es la del celular, no la de Mariana.'),{style:'margin-top:16px'}));
  scrollTo(0,0);if(hablar){h.focus({preventScroll:true});if(S.voz)decir(id,d)}
 }
