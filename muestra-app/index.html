@@ -74,8 +74,9 @@ button:focus-visible,a:focus-visible{outline:4px solid #e08a00;outline-offset:3p
 <main id="app"></main>
 <script>
 // El nombre, cómo se levanta de la silla y los días hechos se guardan solo en este celular (localStorage). Las respuestas de salud viven en esta pestaña y se borran al cerrarla. Nada se envía a ningún lado.
-// Cuando Mariana grabe, poner acá los textos listos. Ej.: {inicio:'audio/inicio.mp3','calor-cuello':'audio/calor-cuello.mp3'}
-const VOZ={};
+// Audios grabados por Mariana; lo que no está acá lo lee la voz del celular. Ej.: 'calor-cuello':'audio/calor-cuello.mp3'
+const VOZ={inicio:'audio/inicio.mp3'};
+Object.values(VOZ).forEach(u=>{const a=new Audio();a.preload='auto';a.src=u});
 const K='my-d1c';
 let S={r:{},voz:true};
 try{S=Object.assign(S,JSON.parse(sessionStorage.getItem(K)||'{}'))}catch(e){}
@@ -124,7 +125,7 @@ const P={
   x:['Hoy vas a dar un paso más. Vamos a movernos de manera consciente: despacio y sintiendo cada parte del cuerpo.'],vas:'Hoy vos vas a:',
   partes:[['Despertar tus articulaciones','10 min'],['Trabajar tu fuerza','15 min'],['Aflojar y respirar','5 min']],
   o:[op('¡Comenzamos!','cuidado',{p:1})],
-  nota:'Es una muestra: no reemplaza la consulta con tu médico. La voz es de prueba, no es la de Mariana.'}),
+  nota:'Es una muestra: no reemplaza la consulta con tu médico. La voz de los ejercicios es la del celular.'}),
  movs:()=>({h:'Tus movimientos',nav:1,x:['Miralos con calma antes de empezar. Tocá uno.'],movs:1,o:[]}),
  dias:()=>{const n=U.dias.length;return({h:nom('Tus días',''),nav:1,num:n,x:[n===0?'Tu primera clase te está esperando.':n===1?'clase hecha. ¡Ya empezaste!':'clases hechas. Las hiciste vos.'],semana:1,x2:['Si un día no podés, no pasa nada. Seguís al otro.'],o:[op(U.dias.includes(fecha(new Date()))?'Hacer otra clase':'Hacer la clase de hoy','cuidado',{p:1})]})},
  mariana:()=>({osc:1,cab:'Estoy para acompañarte',nav:1,
@@ -182,7 +183,7 @@ function pintar(id,conVoz){
  despierta(false);
  if(id==='fin'){const h=fecha(new Date());if(!U.dias.includes(h)){U.dias.push(h);guardarU()}}
  const d=P[id]?P[id]():verMov(+id.slice(4));document.body.className=d.osc?'osc':'';
- const txt=[d.cab,d.sub,d.h,d.num||null,...(d.x||[]),d.vas,...(d.partes||[]).map(p=>p[0]+', '+p[1].replace('min','minutos')+'.'),...(d.l||[]),...(d.x2||[]),d.lema,...(d.o.length>1&&!d.l?d.o.map(o=>o.t+'.'):[])].filter(Boolean).join(' ');
+ const txt=[id==='nombre'?'':d.cab,d.sub,d.h,d.num||null,...(d.x||[]),d.vas,...(d.partes||[]).map(p=>p[0]+', '+p[1].replace('min','minutos')+'.'),...(d.l||[]),...(d.x2||[]),d.lema,...(d.o.length>1&&!d.l?d.o.map(o=>o.t+'.'):[])].filter(Boolean).join(' ');
  let h;
  if(d.cab){const w=el('div','cab'),f=el('img');f.src='img/mariana.webp';f.alt='Mariana Peña sonriendo';h=el('h1','',d.cab);if(d.sub)h.append(el('small','',d.sub));const b=btn('oir','🔊',()=>hablar(id,txt));b.setAttribute('aria-label','Escuchar');w.append(f,h,b);app.append(w)}
  else app.append(barra(()=>hablar(id,txt)));
