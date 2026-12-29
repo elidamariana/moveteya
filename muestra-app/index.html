@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#3d1870">
 <title>Movete Ya · Día 1</title>
 <meta property="og:title" content="Movete Ya · Día 1 (muestra)">
-<meta property="og:description" content="Una clase de 30 minutos, sentados y sin apuro. Con la profe Mariana Peña.">
+<meta property="og:description" content="Una clase de 30 minutos en una silla, a tu ritmo. Con la profe Mariana Peña.">
 <style>
 :root{--osc:#3d1870;--v:#6b38b3;--panel:#efe3ff;--oro:#ffd166;--txt:#241a30}
 *{box-sizing:border-box}
@@ -21,11 +21,14 @@ h1{font-size:1.5rem;line-height:1.18;margin:0 0 10px;color:var(--osc);text-wrap:
 .osc h1{color:#fff}
 h1:focus{outline:none}
 p{margin:0 0 12px}
-.hero{margin:-12px -18px 14px;height:min(38vh,330px);position:relative;overflow:hidden}
-.hero img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+.cab{display:flex;align-items:center;gap:14px;margin:4px 0 14px}
+.cab img{width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:4px solid var(--oro);flex:none}
+.cab h1{margin:0;flex:1;min-width:0;font-size:1.4rem;overflow-wrap:anywhere}.cab small{display:block;font-size:1rem;font-weight:600;opacity:.92}
+.oir{min-width:56px;min-height:56px;border-radius:50%;border:0;background:#8a5cd0;color:#fff;font-size:1.3rem;cursor:pointer;flex:none}
+.vas{font-weight:800;color:var(--oro);margin:4px 0 8px}
 .partes{list-style:none;margin:4px 0 14px;padding:0;display:grid;gap:8px}
 .partes li{display:flex;justify-content:space-between;gap:10px;background:#ffffff24;border-radius:14px;padding:9px 14px;font-weight:700;margin:0}
-.partes b{color:var(--oro)}
+.partes b{color:var(--oro);white-space:nowrap}
 ol{margin:0 0 14px;padding:14px 16px 6px 2.2em;background:var(--panel);border-radius:20px}ol li{margin-bottom:10px}
 .ops{margin-top:auto;padding-top:10px;display:grid;gap:11px}
 .b{min-height:68px;width:100%;border-radius:22px;border:0;background:var(--v);color:#fff;font-family:inherit;font-size:1.05rem;font-weight:700;line-height:1.2;padding:12px 16px;cursor:pointer;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:12px}
@@ -35,6 +38,18 @@ ol{margin:0 0 14px;padding:14px 16px 6px 2.2em;background:var(--panel);border-ra
 button:focus-visible,a:focus-visible{outline:4px solid #e08a00;outline-offset:3px}
 .gran{font-size:3.6rem;text-align:center;line-height:1;margin:14px 0 12px}
 .lema{font-size:1.25rem;font-weight:800;color:var(--oro);text-wrap:balance}
+.nav{position:sticky;bottom:0;margin:16px -18px -20px;background:#2c0f55;display:grid;grid-template-columns:repeat(4,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.nav button{min-height:64px;border:0;background:none;color:#e3d3fb;font-family:inherit;font-weight:700;font-size:.74rem;cursor:pointer;border-radius:14px;padding:4px 0}
+.nav span{display:block;font-size:1.5rem;line-height:1.2}
+.nav button[aria-current]{background:var(--oro);color:#2c0f55}
+.campo{width:100%;min-height:72px;border-radius:20px;border:3px solid var(--oro);background:var(--panel);color:var(--txt);font-family:inherit;font-size:1.4rem;font-weight:700;padding:10px 18px;margin:6px 0 14px}
+.lista{display:grid;gap:10px}
+.mov{display:flex;align-items:center;gap:14px;width:100%;min-height:92px;border:0;border-radius:20px;background:var(--panel);color:var(--osc);font-family:inherit;font-size:1.08rem;font-weight:700;text-align:left;padding:8px 14px 8px 8px;cursor:pointer}
+.mov img,.mov span.i{width:70px;height:78px;object-fit:contain;mix-blend-mode:multiply;flex:none;font-size:2.2rem;display:flex;align-items:center;justify-content:center}
+.sem{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:8px 0 18px;text-align:center;font-weight:700;color:var(--osc)}
+.sem i{display:flex;align-items:center;justify-content:center;aspect-ratio:1;border-radius:50%;background:#b795e6;font-style:normal;margin-top:6px;font-size:1.1rem}
+.sem i.ok{background:var(--osc);color:var(--oro)}.sem i.hoy{box-shadow:0 0 0 4px var(--oro)}
+.num{font-size:3.4rem;font-weight:800;color:var(--osc);line-height:1}
 .nota{font-size:.78rem;opacity:.85;margin:14px 0 0}
 .seg{display:flex;gap:5px;margin-bottom:12px}
 .seg i{flex:1;height:9px;border-radius:9px;background:#a98bdc}
@@ -52,20 +67,25 @@ button:focus-visible,a:focus-visible{outline:4px solid #e08a00;outline-offset:3p
 .links{display:flex;margin-top:4px}
 .links .mal{color:#8c1010}
 @media(max-width:340px){html{font-size:19px}}
-@media(max-height:700px){.pan{height:27vh}.hero{height:28vh}}
+@media(max-height:700px){.pan{height:27vh}}
 </style>
 </head>
 <body>
 <main id="app"></main>
 <script>
-// Las respuestas viven solo en esta pestaña del celular: no se envían a ningún lado y se borran al cerrarla.
+// El nombre, cómo se levanta de la silla y los días hechos se guardan solo en este celular (localStorage). Las respuestas de salud viven en esta pestaña y se borran al cerrarla. Nada se envía a ningún lado.
 // Cuando Mariana grabe, poner acá los textos listos. Ej.: {inicio:'audio/inicio.mp3','calor-cuello':'audio/calor-cuello.mp3'}
 const VOZ={};
 const K='my-d1c';
 let S={r:{},voz:true};
 try{S=Object.assign(S,JSON.parse(sessionStorage.getItem(K)||'{}'))}catch(e){}
 const guardar=()=>{try{sessionStorage.setItem(K,JSON.stringify(S))}catch(e){}};
-const ruedas=()=>S.r.silla==='ruedas';
+let U={nombre:'',silla:'',dias:[]};
+try{U=Object.assign(U,JSON.parse(localStorage.getItem('my-app')||'{}'))}catch(e){}
+const guardarU=()=>{try{localStorage.setItem('my-app',JSON.stringify(U))}catch(e){}};
+const nom=(a,b)=>U.nombre?a+', '+U.nombre+b:a+b;
+const fecha=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const ruedas=()=>U.silla==='ruedas';
 const LEMA='Cada paso cuenta. Cada día cuenta.';
 
 // La clase. k: zona (si algo duele, esa zona no vuelve a aparecer hoy) · s: segundos · t: qué hacer · f: más suave · m: lo que dice a mitad del tiempo
@@ -85,42 +105,50 @@ const BL={
   {k:'pierna',n:'Rodillas',s:90,img:'pierna',t:'Estirá una pierna sin forzar y doblala despacio.',f:'Deslizá el pie por el piso, hacia adelante y hacia atrás.',m:'Ahora, con la otra pierna.'},
   {k:'pie',n:'Tobillos',s:90,e:'🦶',t:'Apoyá la punta de un pie, levantá el talón y hacé círculos despacio.',f:'La punta apoyada. Subí y bajá solo el talón.',m:'Ahora, con el otro pie.'},
   ruedas()?{k:'marcha',n:'Marchá con los brazos',s:90,e:'💪',t:'Mové los brazos como si caminaras, a tu ritmo.',f:'Movelos más despacio y más cortito.',m:'¡Qué bien! Ya entraste en calor.'}
-   :{k:'rodilla',n:'Marchá sentado',s:90,img:'rodilla',t:'Levantá una rodilla y después la otra, como si caminaras.',f:'Levantá solo los talones, uno y después el otro.',m:'¡Qué bien! Ya entraste en calor.'}]},
+   :{k:'rodilla',n:'Marchá en la silla',s:90,img:'rodilla',t:'Levantá una rodilla y después la otra, como si caminaras.',f:'Levantá solo los talones, uno y después el otro.',m:'¡Qué bien! Ya entraste en calor.'}]},
  fuerza:{h:'Fuerza',sig:'calma',l:()=>[...vuelta(),{...DESC(120),n:'¡Vas por la mitad!'},...vuelta()]},
  calma:{h:'Vuelta a la calma',sig:'fin',l:()=>[
   {k:'resp',n:'Respirá',s:60,e:'🌿',t:'Tomá aire por la nariz y soltalo despacio por la boca.',m:'Sentí cómo se mueve tu panza.'},
   {k:'hombros',n:'Aflojá los hombros',s:60,img:'hombros',t:'Subí los hombros y soltalos, sin apuro.',f:'Dejalos sueltos y respirá.',m:'Aflojá también la cara y las manos.'},
   {k:'cintura',n:'Estirá el costado',s:60,img:'lateral',t:'Subí un brazo e inclinate suave hacia el otro lado.',f:'Dejá las manos en las piernas e inclinate apenas.',m:'Ahora, hacia el otro lado.'},
   {k:'pierna',n:'Estirá las piernas',s:60,e:'🦵',t:'Estirá una pierna adelante, con el talón apoyado, y quedate ahí.',f:'Estirala solo un poco, sin que tire.',m:'Ahora, la otra pierna.'},
-  {k:'sentir',n:'Sentí tu cuerpo',s:60,e:'💜',t:'Quedate quieto un momento. Sentí la cola en la silla y los pies apoyados.',m:'Esto lo hiciste vos, hoy.'}]}
+  {k:'sentir',n:'Sentí tu cuerpo',s:60,e:'💜',t:'Hacé una pausa. Sentí la cola en la silla y los pies apoyados.',m:'Esto lo hiciste vos, hoy.'}]}
 };
+const MOVS=()=>{const v=new Set();return [...BL.calor.l(),...vuelta(),...BL.calma.l()].filter(p=>p.k!=='desc'&&!v.has(p.n)&&v.add(p.n))};
 const op=(t,go,o={})=>({t,go,...o});
 const EMER='pedí ayuda ya. En Argentina, llamá al 107 o al 911.';
 const P={
- inicio:()=>({osc:1,h:'Hola, soy Mariana',hero:1,
-  x:['Hoy vamos a movernos de manera consciente: despacio y sintiendo cada parte del cuerpo.','¿Para qué? Para tener más movilidad y más fuerza en las cosas de todos los días.'],
-  partes:[['Movilidad','10 min'],['Fuerza','15 min'],['Vuelta a la calma','5 min']],
-  o:[op('Empezar','cuidado',{p:1})],
-  nota:'Todo sentado, y podés parar cuando quieras. Es una muestra: no reemplaza la consulta con tu médico. La voz es de prueba, no es la de Mariana.'}),
+ nombre:()=>({osc:1,cab:'Hola, soy Mariana',h:'¿Cómo te llamás?',x:['Así te acompaño por tu nombre.'],campo:1,
+  o:[op('Seguir','inicio',{p:1,nombre:1}),op('Prefiero no decirlo','inicio',{nombre:2})],nota:'Tu nombre queda guardado solo en este celular.'}),
+ inicio:()=>({osc:1,cab:nom('Hola',''),sub:'Soy Mariana',nav:1,
+  x:['Hoy vas a dar un paso más. Vamos a movernos de manera consciente: despacio y sintiendo cada parte del cuerpo.'],vas:'Hoy vos vas a:',
+  partes:[['Despertar tus articulaciones','10 min'],['Trabajar tu fuerza','15 min'],['Aflojar y respirar','5 min']],
+  o:[op('¡Comenzamos!','cuidado',{p:1})],
+  nota:'Es una muestra: no reemplaza la consulta con tu médico. La voz es de prueba, no es la de Mariana.'}),
+ movs:()=>({h:'Tus movimientos',nav:1,x:['Miralos con calma antes de empezar. Tocá uno.'],movs:1,o:[]}),
+ dias:()=>{const n=U.dias.length;return({h:nom('Tus días',''),nav:1,num:n,x:[n===0?'Tu primera clase te está esperando.':n===1?'clase hecha. ¡Ya empezaste!':'clases hechas. Las hiciste vos.'],semana:1,x2:['Si un día no podés, no pasa nada. Seguís al otro.'],o:[op(U.dias.includes(fecha(new Date()))?'Hacer otra clase':'Hacer la clase de hoy','cuidado',{p:1})]})},
+ mariana:()=>({osc:1,cab:'Estoy para acompañarte',nav:1,
+  x:['Soy Mariana Peña, profe de Educación Física.','Contame cómo te fue, qué te costó o qué te gustaría mejorar.'],
+  o:[op('Escribirme por WhatsApp',null,{p:1,href:'https://wa.me/5491150220390?text='+encodeURIComponent('Hola Mariana'+(U.nombre?', soy '+U.nombre:'')+'. Estoy probando la app y te quería contar: ')}),op('Cambiar mis datos','nombre',{borrar:1})]}),
  cuidado:()=>({h:'Antes de movernos, ¿te pasa algo de esto?',x:['Hoy o en estos días.'],
   o:[op('Dolor o presión en el pecho, o me falta el aire','alto-pecho'),op('Mareos o desmayos','alto'),op('Mi médico me dijo que no haga ejercicio','alto'),
-   ...(S.r.edad?[]:[op('Tengo 70 o más y hace mucho que no me muevo','alto-edad')]),op('Nada de esto, ¡vamos!','silla',{p:1,s:['cuidado','ok']})]}),
+   ...(S.r.edad?[]:[op('Tengo 70 o más y hace mucho que no me muevo','alto-edad')]),op('Nada de esto, ¡vamos!',U.silla?'lugar':'silla',{p:1,s:['cuidado','ok']})]}),
  'alto-pecho':()=>({h:'Hoy no hagas ejercicio',e:'💜',x:['Si te duele el pecho o te falta el aire ahora, '+EMER,'Si te pasó en estos días, contáselo a tu médico antes de empezar.'],o:[op('Me equivoqué, volver','cuidado')]}),
  alto:()=>({h:'Hoy mejor descansá',e:'💜',x:['Antes de hacer esta clase, contáselo a tu médico.','Te espero cuando puedas. No perdés nada.'],o:[op('Me equivoqué, volver','cuidado')]}),
- 'alto-edad':()=>({h:'Primero, hablá con tu médico',e:'💜',x:['Preguntale si podés hacer una clase suave de 30 minutos, sentado en una silla.','Cuando te diga que sí, volvé. Te espero.'],o:[op('Ya hablé y me dijo que puedo','cuidado',{s:['edad','ok']}),op('Me equivoqué, volver','cuidado')]}),
+ 'alto-edad':()=>({h:'Primero, hablá con tu médico',e:'💜',x:['Preguntale si podés hacer una clase suave de 30 minutos, en una silla.','Cuando te diga que sí, volvé. Te espero.'],o:[op('Ya hablé y me dijo que puedo','cuidado',{s:['edad','ok']}),op('Me equivoqué, volver','cuidado')]}),
  silla:()=>({h:'¿Cómo te levantás de la silla?',x:['Así te doy los ejercicios a tu medida.'],
-  o:[op('Sin usar las manos','lugar',{s:['silla','solo']}),op('Apoyando las manos','lugar',{s:['silla','manos']}),op('Me ayuda alguien','lugar',{s:['silla','ayuda']}),op('Uso silla de ruedas','lugar',{s:['silla','ruedas']})]}),
+  o:[op('Sin usar las manos','lugar',{silla:'solo'}),op('Apoyando las manos','lugar',{silla:'manos'}),op('Me ayuda alguien','lugar',{silla:'ayuda'}),op('Uso silla de ruedas','lugar',{silla:'ruedas'})]}),
  lugar:()=>({h:'Prepará tu lugar',
   l:[ruedas()?'Poné los frenos de tu silla.':'Usá una silla firme, sin ruedas, contra la pared.',ruedas()?'Tené agua cerca y lugar libre alrededor.':'Ponete calzado cerrado y tené agua cerca.','Apoyá el celular donde lo veas y lo escuches.','Sentate bien atrás y apoyá los pies.'],
-  x2:S.r.silla==='ayuda'||ruedas()?['Si podés, que haya alguien cerca.']:[],o:[op('Listo, empecemos 👍','calor',{p:1,s:['pos',0]})]}),
- seguir:()=>({osc:1,h:'¡Muy bien! Ya entraste en calor',e:'👏',x:['Ahora viene la fuerza: 15 minutos, con descansos.','Si por hoy es suficiente, también está perfecto.'],
+  x2:U.silla==='ayuda'||ruedas()?['Si podés, que haya alguien cerca.']:[],o:[op('Listo, empecemos 👍','calor',{p:1,s:['pos',0]})]}),
+ seguir:()=>({osc:1,h:nom('¡Muy bien','!')+' Ya entraste en calor',e:'👏',x:['Ahora viene la fuerza: 15 minutos, con descansos.','Si por hoy es suficiente, también está perfecto.'],
   o:[op('Sigo con la fuerza','fuerza',{p:1,s:['pos',0]}),op('Lo dejo acá por hoy','fin')]}),
- fin:()=>({h:'¡Lo hiciste!',e:'🎉',x:['Terminaste tu clase de hoy.','¿Cómo te sentiste?'],
+ fin:()=>({h:nom('¡Lo hiciste','!'),e:'🎉',x:['Hoy diste un paso más.','¿Cómo te sentiste?'],
   o:[op('Bien','chau',{e:'😊'}),op('Más o menos','chau',{e:'😐'}),op('Mal','mal',{e:'🙁'})]}),
- chau:()=>({osc:1,hero:1,h:'Hoy te moviste, y eso es muy importante',lema:LEMA,
-  o:[op('Contarlo por WhatsApp',null,{p:1,href:'https://wa.me/?text='+encodeURIComponent('¡Hoy hice mi clase de Movete Ya! Cada día cuenta 💜')}),op('Hacerla de nuevo','inicio',{reset:1})]}),
- mal:()=>({h:'Gracias por contarme',e:'💜',x:['Quedate sentado y descansá.','Si te duele el pecho, te falta el aire o te sentís muy mal, '+EMER,'Si no se te pasa, hablá con tu médico.'],o:[op('Ya estoy mejor','chau',{p:1})]}),
- parar:()=>({h:'Pará y quedate sentado',e:'💜',x:['Si te duele el pecho, te falta el aire o estás muy mareado, '+EMER,'Si un movimiento te duele, hoy no lo hagas más.'],
+ chau:()=>({osc:1,cab:nom('Hoy te moviste',''),x:['Eso es muy importante, y lo hiciste vos.'],lema:LEMA,
+  o:[op('Contarlo por WhatsApp',null,{p:1,href:'https://wa.me/?text='+encodeURIComponent('¡Hoy hice mi clase de Movete Ya! Cada día cuenta 💜')}),op('Ver mis días','dias',{reset:1})]}),
+ mal:()=>({h:'Gracias por contarme',e:'💜',x:['Quedate en la silla y descansá.','Si te duele el pecho, te falta el aire o te sentís muy mal, '+EMER,'Si no se te pasa, hablá con tu médico.'],o:[op('Ya estoy mejor','chau',{p:1})]}),
+ parar:()=>({h:'Pará y quedate en la silla',e:'💜',x:['Si te duele el pecho, te falta el aire o tenés mucho mareo, '+EMER,'Si un movimiento te duele, hoy no lo hagas más.'],
   o:[op('Terminar por hoy','corte',{p:1}),op('Ya estoy bien, seguir con otro',S.r.bl||'inicio',{saltar:1}),op('Volver al movimiento',S.r.bl||'inicio')]}),
  corte:()=>({osc:1,h:'Hiciste bien en parar',e:'💜',x:['Cuidarte también es parte de la clase. Te espero cuando puedas.'],lema:LEMA,o:[op('Volver al principio','inicio',{reset:1})]})
 };
@@ -147,17 +175,26 @@ function barra(repetir){
  b.append(btn('','🔊 Escuchar',repetir),s);return b;
 }
 function pintar(id,conVoz){
- if(!P[id]&&!BL[id])id='inicio';
+ if(id==='inicio'&&!U.visto)id='nombre';
+ if(!P[id]&&!BL[id]&&!/^mov-\d+$/.test(id))id='inicio';
  clearInterval(tic);tic=null;rep=null;callar();app.replaceChildren();actual=id;scrollTo(0,0);
  if(BL[id]){document.body.className='';despierta(true);clase(id,S.r.pos||0);return}
  despierta(false);
- const d=P[id]();document.body.className=d.osc?'osc':'';
- const txt=[d.h,...(d.x||[]),...(d.partes||[]).map(p=>p[0]+', '+p[1].replace('min','minutos')+'.'),...(d.l||[]),...(d.x2||[]),d.lema,...(d.o.length>1&&!d.l?d.o.map(o=>o.t+'.'):[])].filter(Boolean).join(' ');
- if(d.hero){const w=el('div','hero'),f=el('img');f.src='img/mariana.webp';f.alt='Mariana Peña sonriendo';w.append(f);app.append(w)}
+ if(id==='fin'){const h=fecha(new Date());if(!U.dias.includes(h)){U.dias.push(h);guardarU()}}
+ const d=P[id]?P[id]():verMov(+id.slice(4));document.body.className=d.osc?'osc':'';
+ const txt=[d.cab,d.sub,d.h,d.num||null,...(d.x||[]),d.vas,...(d.partes||[]).map(p=>p[0]+', '+p[1].replace('min','minutos')+'.'),...(d.l||[]),...(d.x2||[]),d.lema,...(d.o.length>1&&!d.l?d.o.map(o=>o.t+'.'):[])].filter(Boolean).join(' ');
+ let h;
+ if(d.cab){const w=el('div','cab'),f=el('img');f.src='img/mariana.webp';f.alt='Mariana Peña sonriendo';h=el('h1','',d.cab);if(d.sub)h.append(el('small','',d.sub));const b=btn('oir','🔊',()=>hablar(id,txt));b.setAttribute('aria-label','Escuchar');w.append(f,h,b);app.append(w)}
  else app.append(barra(()=>hablar(id,txt)));
  if(d.e){const g=el('div','gran',d.e);g.setAttribute('aria-hidden','true');app.append(g)}
- const h=el('h1','',d.h);h.tabIndex=-1;app.append(h);
+ if(d.img){const p=el('div','pan'),m=el('img');m.src='img/'+d.img+'.webp';m.alt='';p.append(m);app.append(p)}
+ if(d.h){const t=el('h1','',d.h);app.append(t);h=h||t}h.tabIndex=-1;
+ if(d.num)app.append(el('div','num',d.num));
  (d.x||[]).forEach(t=>app.append(el('p','',t)));
+ if(d.campo){const c=el('input','campo');c.id='nombre';c.maxLength=20;c.autocomplete='given-name';c.autocapitalize='words';c.placeholder='Tu nombre';c.setAttribute('aria-label','Tu nombre');c.value=U.nombre;c.onkeydown=e=>{if(e.key==='Enter')app.querySelector('.b.p').click()};app.append(c)}
+ if(d.vas)app.append(el('p','vas',d.vas));
+ if(d.semana)app.append(semana());
+ if(d.movs){const g=el('div','lista');MOVS().forEach((p,n)=>{const b=btn('mov','',()=>ir('mov-'+n));if(p.img){const m=el('img');m.src='img/'+p.img+'.webp';m.alt='';b.append(m)}else{const z=el('span','i',p.e);z.setAttribute('aria-hidden','true');b.append(z)}b.append(el('span','',p.n));g.append(b)});app.append(g)}
  if(d.partes){const u=el('ul','partes');d.partes.forEach(p=>{const l=el('li');l.append(el('span','',p[0]),el('b','',p[1]));u.append(l)});app.append(u)}
  if(d.l){const o=el('ol');d.l.forEach(t=>o.append(el('li','',t)));app.append(o)}
  (d.x2||[]).forEach(t=>app.append(el('p','',t)));
@@ -166,19 +203,27 @@ function pintar(id,conVoz){
  d.o.forEach(o=>{const k=el(o.href?'a':'button','b'+(o.p?' p':''));if(o.e){const z=el('span','e',o.e);z.setAttribute('aria-hidden','true');k.append(z)}k.append(el('span','',o.t));
   if(o.href){k.href=o.href;k.target='_blank';k.rel='noopener'}
   else k.onclick=()=>{
-   if(o.reset)S.r={};if(o.s)S.r[o.s[0]]=o.s[1];
+   if(o.reset)S.r={};if(o.silla){U.silla=o.silla;guardarU()}if(o.borrar){U.visto=0;U.silla='';guardarU()}
+   if(o.nombre){const n=o.nombre===1?document.getElementById('nombre').value.trim().replace(/\s+/g,' '):'';if(o.nombre===1&&!n){document.getElementById('nombre').focus();return}U.nombre=n?n[0].toUpperCase()+n.slice(1):'';U.visto=1;guardarU()}
+if(o.s)S.r[o.s[0]]=o.s[1];
    if(o.saltar&&BL[S.r.bl]){const l=BL[S.r.bl].l(),i=S.r.pos||0;S.r['no_'+l[i].k]=1;const j=proximo(l,i);guardar();if(j<0){S.r.pos=0;guardar();ir(BL[S.r.bl].sig);return}S.r.pos=j}
    guardar();ir(o.go)};
   os.append(k)});
- app.append(os);
+ if(d.o.length)app.append(os);
  if(d.nota)app.append(el('p','nota',d.nota));
+ if(d.nav)app.append(menu(id));
  if(conVoz){h.focus({preventScroll:true});if(S.voz)hablar(id,txt)}
 }
+const verMov=n=>{const p=MOVS()[n]||MOVS()[0];return({h:p.n,img:p.img,e:p.img?null:p.e,nav:1,x:[p.t,p.f?'Más suave: '+p.f:'',p.p||''].filter(Boolean),o:[op('Ver los demás','movs')]})};
+function menu(id){const n=el('nav','nav');n.setAttribute('aria-label','Menú');
+ [['inicio','🏠','Hoy'],['movs','🤸','Ejercicios'],['dias','📅','Mis días'],['mariana','💬','Mariana']].forEach(([k,e,t])=>{const b=btn('','',()=>ir(k)),z=el('span','',e);z.setAttribute('aria-hidden','true');b.append(z,t);if(id===k||k==='movs'&&id.startsWith('mov-'))b.setAttribute('aria-current','page');n.append(b)});return n}
+function semana(){const g=el('div','sem'),h=new Date(),l=new Date(h);l.setDate(h.getDate()-(h.getDay()+6)%7);
+ ['L','M','M','J','V','S','D'].forEach((x,n)=>{const d=new Date(l);d.setDate(l.getDate()+n);const ok=U.dias.includes(fecha(d)),c=el('div','',x),i=el('i',(ok?'ok':'')+(fecha(d)===fecha(h)?' hoy':''),ok?'✓':'');i.setAttribute('role','img');i.setAttribute('aria-label',ok?'hecho':'sin hacer');c.append(i);g.append(c)});return g}
 // La clase avanza sola: un movimiento atrás del otro, con reloj, voz y pausa.
 function clase(id,i){
  const B=BL[id],l=B.l();if(i>=l.length)i=0;
  const p=l[i],j=proximo(l,i);S.r.bl=id;S.r.pos=i;guardar();
- let suave=!!p.f&&(ruedas()||S.r.silla==='ayuda'),queda=p.s*1000,ult=performance.now(),mitad=false,pausa=false;
+ let suave=!!p.f&&(ruedas()||U.silla==='ayuda'),queda=p.s*1000,ult=performance.now(),mitad=false,pausa=false;
  app.replaceChildren();scrollTo(0,0);
  const texto=()=>p.n+'. '+(suave?p.f:p.t)+(p.p&&id==='fuerza'?' '+(ruedas()&&p.pr||p.p):'');
  const decir=()=>hablar(id+'-'+p.k,texto());rep=decir;
@@ -206,7 +251,7 @@ function clase(id,i){
 let pausarClase=()=>{};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&BL[actual])pausarClase()});
 const ir=id=>{history.pushState({id},'','#'+id);pintar(id,true)};
-addEventListener('popstate',()=>pintar(S.r.cuidado||/^(inicio|cuidado|alto.*)$/.test(location.hash.slice(1))?location.hash.slice(1)||'inicio':'inicio',true));
+addEventListener('popstate',()=>pintar(S.r.cuidado||/^(inicio|nombre|movs|mov-\d+|dias|mariana|cuidado|alto.*)$/.test(location.hash.slice(1))?location.hash.slice(1)||'inicio':'inicio',true));
 addEventListener('pagehide',callar);
 // Si alguien abre un enlace a mitad de camino, vuelve al principio (no se saltea el cuidado). La clase nunca arranca sola.
 history.replaceState({},'','#inicio');pintar('inicio',false);
